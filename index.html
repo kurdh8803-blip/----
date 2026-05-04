@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yari Imposter - Professional</title>
+    <style>
+        :root {
+            --bg-dark: #1a0b2e;
+            --purple-main: #6a1b9a;
+            --purple-light: #9c27b0;
+            --glass: rgba(255, 255, 255, 0.1);
+            --imposter-red: #ff0000;
+            --glass-border: rgba(255, 255, 255, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 480px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            position: relative;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page { display: none; animation: fadeIn 0.6s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1, h2, h3, b, strong { font-weight: bold; }
+        
+        .imposter-text {
+            color: var(--imposter-red);
+            text-shadow: 0 0 15px var(--imposter-red);
+            font-family: 'Arial Black', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .btn-main {
+            background: linear-gradient(45deg, var(--purple-main), var(--purple-light));
+            border: 1px solid var(--glass-border);
+            padding: 14px;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(156, 39, 176, 0.4); }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            outline: none;
+            margin: 5px 0;
+        }
+
+        .names-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            max-height: 120px;
+            overflow-y: auto;
+            justify-content: center;
+        }
+
+        .name-tag {
+            background: rgba(106, 27, 154, 0.4);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remove-btn { color: #ff4d4d; cursor: pointer; font-weight: bold; font-size: 18px; }
+
+        .grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .category-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            padding: 10px 5px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .category-item.selected {
+            background: var(--purple-light);
+            border-color: white;
+            box-shadow: 0 0 10px var(--purple-light);
+        }
+
+        .role-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a0b2e;
+            padding: 60px 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        /* Timer Circle */
+        .timer-display {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 30px 0;
+            text-shadow: 0 0 20px var(--purple-light);
+        }
+
+        .grey-footer {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            opacity: 0.8;
+            animation: pulseGrey 3s infinite;
+        }
+
+        @keyframes pulseGrey {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; color: var(--purple-light); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="page1" class="page active">
+        <h1 style="font-size: 2.2rem; margin-top: 40px;">بەخێر بێی بۆ یاری <br><span class="imposter-text">IMPOSTER</span></h1>
+        <div style="margin-top: 50px;">
+            <button class="btn-main" onclick="nextPage(2)">چوونە ناو یاری</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <h3><b>ڕێکخستنی یاریزانەکان</b></h3>
+        <div class="glass-card">
+            <div style="display: flex; gap: 5px;">
+                <input type="text" id="nameInput" placeholder="ناوی یاریزان...">
+                <button onclick="addPlayerName()" style="width:50px; border-radius:10px; border:none; background:var(--purple-light); color:white; cursor:pointer; font-weight:bold;">+</button>
+            </div>
+            <div id="namesContainer" class="names-grid"></div>
+        </div>
+        <p style="margin-top: 15px; font-size: 14px;"><b>جۆری وشەکان:</b></p>
+        <div class="grid-6">
+            <div class="category-item" data-cat="کار" onclick="toggleCat(this)">کار</div>
+            <div class="category-item" data-cat="خواردن" onclick="toggleCat(this)">خواردن</div>
+            <div class="category-item" data-cat="کەلوپەل" onclick="toggleCat(this)">کەلوپەل</div>
+            <div class="category-item" data-cat="ئاژەڵ" onclick="toggleCat(this)">ئاژەڵ</div>
+            <div class="category-item" data-cat="شار" onclick="toggleCat(this)">شار</div>
+            <div class="category-item" data-cat="هەمەجۆر" onclick="toggleCat(this)">هەمەجۆر</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <div style="flex: 1;">
+                <label style="font-size: 11px;">کات (چرکە)</label>
+                <input type="number" id="gameTime" value="60">
+            </div>
+            <div style="flex: 1;">
+                <label style="font-size: 11px;">ژمارەی Imposter</label>
+                <input type="number" id="imposterCount" value="1" max="3">
+            </div>
+        </div>
+        <button class="btn-main" onclick="startGame()">دەستپێکردنی یاری</button>
+    </div>
+
+    <div id="page3" class="page">
+        <h2 id="currentPlayerName">ناو</h2>
+        <div class="role-card" id="roleCard" onclick="revealRole()">بۆ بینینی ڕۆڵەکەت کلیک بکە</div>
+        <p id="roleInstructions" style="font-size: 14px; opacity: 0.8;">نهێنییە! مەهێڵە کەسی تر بیبینێت</p>
+        <button class="btn-main" id="nextTurnBtn" style="display:none; margin-top: 20px;" onclick="nextTurn()">کەسی دواتر</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h2><b>کاتی گفتوگۆ</b></h2>
+        <p style="opacity: 0.7;">ئێستا قسە بکەن و ئیمپۆستەر بدۆزنەوە</p>
+        <div class="timer-display" id="timerValue">00:00</div>
+        <div class="glass-card">
+            <p>ئاگادار بن! <b>IMPOSTER</b> لە ناوکاندایە</p>
+        </div>
+        <button class="btn-main" onclick="stopTimerAndFinish()">کۆتایی هێنان و ئاشکراکردن</button>
+    </div>
+
+    <div id="page5" class="page">
+        <h2 style="margin-bottom: 20px;"><b>کۆتایی یاری</b></h2>
+        <div class="glass-card" style="padding: 30px 10px;">
+            <p style="font-size: 18px;">وشەکە بریتی بوو لە: <br><b style="color:var(--purple-light); font-size: 24px;" id="finalWord">...</b></p>
+            <br>
+            <p>ئیمپۆستەرەکان: <br><b class="imposter-text" style="font-size: 22px;" id="finalImposters">...</b></p>
+        </div>
+        <button class="btn-main" onclick="resetGame()">گەڕانەوە بۆ سەرەتا</button>
+    </div>
+
+    <div class="grey-footer"><b>Grey</b></div>
+</div>
+
+<script>
+    let players = [];
+    let selectedCategories = [];
+    const gameData = {
+        "کار": ["پزیشک", "ئەندازیار", "مامۆستا", "پۆلیس", "جوتیار", "نۆژەنکەرەوە"],
+        "خواردن": ["پیتزا", "کباب", "دۆڵمە", "بەرگر", "برنج", "شێلم"],
+        "کەلوپەل": ["قەڵەم", "مۆبایل", "کۆمپیوتەر", "سەعات", "کورسی", "تەلەفزیۆن"],
+        "ئاژەڵ": ["شێر", "پشیلە", "فیل", "ئەسپ", "سەگ", "ورچ"],
+        "شار": ["هەولێر", "سلێمانی", "دۆهۆک", "کەرکوک", "هەڵەبجە", "بەغداد"],
+        "هەمەجۆر": ["مانگ", "خۆر", "دەریا", "چیا", "کتێب", "فڕۆکە"]
+    };
+
+    let secretWord = "";
+    let imposters = [];
+    let turnIndex = 0;
+    let isRevealed = false;
+    let timerInterval;
+
+    function nextPage(p) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+        document.getElementById('page' + p).classList.add('active');
+    }
+
+    function addPlayerName() {
+        const input = document.getElementById('nameInput');
+        const name = input.value.trim();
+        if (name && players.length < 10) {
+            players.push(name);
+            renderNames();
+            input.value = "";
+        }
+    }
+
+    function removeName(index) {
+        players.splice(index, 1);
+        renderNames();
+    }
+
+    function renderNames() {
+        const container = document.getElementById('namesContainer');
+        container.innerHTML = players.map((name, index) => `
+            <div class="name-tag">
+                <b>${name}</b>
+                <span class="remove-btn" onclick="removeName(${index})">×</span>
+            </div>
+        `).join('');
+    }
+
+    function toggleCat(el) {
+        const cat = el.getAttribute('data-cat');
+        if (selectedCategories.includes(cat)) {
+            selectedCategories = selectedCategories.filter(c => c !== cat);
+            el.classList.remove('selected');
+        } else {
+            selectedCategories.push(cat);
+            el.classList.add('selected');
+        }
+    }
+
+    function startGame() {
+        if (players.length < 3) return alert("لایەنی کەم ٣ یاریزان زیاد بکە");
+        if (selectedCategories.length === 0) return alert("تکایە بەشێک یان زیاتر هەڵبژێرە");
+
+        let allWords = [];
+        selectedCategories.forEach(cat => allWords = allWords.concat(gameData[cat]));
+        secretWord = allWords[Math.floor(Math.random() * allWords.length)];
+        
+        let count = parseInt(document.getElementById('imposterCount').value) || 1;
+        imposters = [];
+        let tempPlayers = [...players];
+        for(let i=0; i<count; i++) {
+            let idx = Math.floor(Math.random() * tempPlayers.length);
+            imposters.push(tempPlayers.splice(idx, 1)[0]);
+        }
+
+        turnIndex = 0;
+        showTurn();
+        nextPage(3);
+    }
+
+    function showTurn() {
+        isRevealed = false;
+        document.getElementById('currentPlayerName').innerText = players[turnIndex];
+        const card = document.getElementById('roleCard');
+        card.innerText = "بۆ بینینی ڕۆڵەکەت کلیک بکە";
+        card.style.background = "rgba(255, 255, 255, 0.95)";
+        card.style.color = "#1a0b2e";
+        document.getElementById('nextTurnBtn').style.display = "none";
+    }
+
+    function revealRole() {
+        if (isRevealed) return;
+        const card = document.getElementById('roleCard');
+        const pName = players[turnIndex];
+        
+        if (imposters.includes(pName)) {
+            card.innerText = "تۆ IMPOSTER یت!";
+            card.style.background = "var(--imposter-red)";
+            card.style.color = "white";
+            card.style.boxShadow = "0 0 30px var(--imposter-red)";
+        } else {
+            card.innerText = "وشەکە: " + secretWord;
+            card.style.background = "#2e7d32";
+            card.style.color = "white";
+        }
+        
+        isRevealed = true;
+        document.getElementById('nextTurnBtn').style.display = "inline-block";
+    }
+
+    function nextTurn() {
+        turnIndex++;
+        if (turnIndex < players.length) {
+            showTurn();
+        } else {
+            startTimer();
+        }
+    }
+
+    function startTimer() {
+        nextPage(4);
+        let seconds = parseInt(document.getElementById('gameTime').value) || 60;
+        const display = document.getElementById('timerValue');
+        
+        timerInterval = setInterval(() => {
+            let mins = Math.floor(seconds / 60);
+            let secs = seconds % 60;
+            display.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            
+            if (seconds <= 0) {
+                clearInterval(timerInterval);
+                finishGame();
+            }
+            seconds--;
+        }, 1000);
+    }
+
+    function stopTimerAndFinish() {
+        clearInterval(timerInterval);
+        finishGame();
+    }
+
+    function finishGame() {
+        document.getElementById('finalWord').innerText = secretWord;
+        document.getElementById('finalImposters').innerText = imposters.join(" ، ");
+        nextPage(5);
+    }
+
+    function resetGame() {
+        players = [];
+        selectedCategories = [];
+        document.getElementById('namesContainer').innerHTML = "";
+        document.querySelectorAll('.category-item').forEach(i => i.classList.remove('selected'));
+        nextPage(1);
+    }
+</script>
+
+</body>
+</html>
